@@ -25,5 +25,10 @@ pipeline {
                 build job: 'jenkins-main-config', parameters: [string(name: 'IMAGE_TAG', value: en.IMAGE_TAG)]
             }
         }
+        stage('Cleaning Workspace') {
+            steps {
+                cleanWs()
+            }
+        }
     }
 }
