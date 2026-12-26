@@ -6,16 +6,5 @@ pipeline {
             steps {
                 echo 'Hello World'
             }
-        }
-        stage('Hello from AMADOU') {
-            steps {
-                echo 'Hello AMADOU'
-            }
-        }
-        stage('Hello from DIALLO') {
-            steps {
-                echo 'Hello DIALLO'
-            }
-        }
     }
 }
