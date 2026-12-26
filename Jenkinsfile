@@ -20,5 +20,10 @@ pipeline {
                 sh 'docker logout'
             }
         }
+        stage('Trigger Build') {
+            steps {
+                build job: 'jenkins-main-config', parameters: [string(name: 'IMAGE_TAG', value: en.IMAGE_TAG)]
+            }
+        }
     }
 }
