@@ -14,7 +14,7 @@ pipeline {
         stage('docker Login & Push') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub2', passwordVariable: 'pswd', usernameVariable: 'usname')]) {
-                    sh 'echo ${password} | docker login -u ${username} --password-stdin'
+                    sh 'echo ${pswd} | docker login -u ${usname} --password-stdin'
                 }
                 sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
                 sh 'docker logout'
