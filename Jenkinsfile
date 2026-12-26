@@ -1,8 +1,8 @@
 pipeline {
     agent any
     environment {
-        IMAGE_NAME='amadou11/jenkins-main'
-        IMAGE_TAGE='$BUILD_NUMBER'
+        IMAGE_NAME="amadou11/jenkins-main"
+        IMAGE_TAGE="$BUILD_NUMBER"
     }
 
     stages {
