@@ -13,7 +13,11 @@ pipeline {
         }
         stage('docker Login & Push') {
             steps {
-                echo 'Hello World'
+                withCredentials([usernamePassword(credentialsId: 'dockerhub2', passwordVariable: 'pswd', usernameVariable: 'usname')]) {
+                    sh 'echo ${password} | docker login -u ${username} --password-stdin'
+                }
+                sh 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
+                sh 'docker logout'
             }
         }
     }
